@@ -835,6 +835,42 @@ p {
   color: var(--muted);
 }
 
+.askbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin-top: 24px;
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--ink-2);
+  color: var(--paper);
+  border-radius: 2px;
+}
+
+.askbox h2 {
+  font-size: 1.25rem;
+  margin: 0 0 4px;
+  color: var(--paper);
+}
+
+.askbox p {
+  margin: 0;
+  font-size: 1rem;
+  max-width: 46ch;
+  color: rgb(247 248 243 / 0.82);
+}
+
+.askbox__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.askbox .btn--ghost {
+  color: var(--paper);
+}
+
 .prose-head .ticks {
   margin-top: 20px;
 }

@@ -2,11 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactBand, Crumbs, FaqList } from "@/components/blocks";
-import { ArrowIcon } from "@/components/Icons";
+import { ArrowIcon, WhatsAppIcon } from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
 import { getGuide, guides } from "@/lib/guides";
 import { getProduct, type Product } from "@/lib/products";
 import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { whatsappLink } from "@/lib/site";
+
+// What the reader sends to get a quote, by the kind of guide.
+const asks = {
+  office: { send: "your office size and seat count", mine: "My office size and seat count:" },
+  room: { send: "your room size", mine: "My room size:" },
+  either: { send: "your room size or office size", mine: "My room or office size:" },
+} as const;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,6 +38,8 @@ export default async function GuidePage({ params }: Props) {
   if (!g) notFound();
   const path = `/guides/${g.slug}`;
   const related = g.products.map(getProduct).filter((p): p is Product => Boolean(p));
+  const ask = asks[g.ask];
+  const main = related[0];
 
   return (
     <>
@@ -37,6 +47,30 @@ export default async function GuidePage({ params }: Props) {
       <div className="wrap prose-head">
         <h1>{g.title}</h1>
         <p className="lead">{g.answer}</p>
+        <aside className="askbox" aria-labelledby="ask-h">
+          <div>
+            <h2 id="ask-h">Getting this made in Pune?</h2>
+            <p>
+              Send {ask.send} on WhatsApp. Tekton makes it at its own factory in Kondhwa Budruk and sends you a quote.
+            </p>
+          </div>
+          <div className="askbox__actions">
+            <a
+              className="btn btn--green"
+              href={whatsappLink(`Hi, I read your guide "${g.name}" and would like a quote. ${ask.mine} `)}
+              data-track="click_whatsapp"
+              data-track-at="guide-top"
+              rel="noopener"
+            >
+              <WhatsAppIcon /> Send it on WhatsApp
+            </a>
+            {main && (
+              <Link className="btn btn--ghost" href={`/products/${main.slug}`}>
+                See {main.name.toLowerCase()} <ArrowIcon />
+              </Link>
+            )}
+          </div>
+        </aside>
       </div>
 
       <div className="wrap article article--single">

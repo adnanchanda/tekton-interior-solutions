@@ -81,9 +81,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ActionBar />
         <Enhance />
         <JsonLd data={[businessSchema(), websiteSchema()]} />
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} strategy="afterInteractive" />
+        {/* Analytics. A browser opened once at any page with #internal is left
+            out of the numbers from then on (#external undoes it), so the owner's
+            and the developers' own visits are not counted as visitors. */}
         <Script id="ga" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${site.gaId}');`}
+          {`(function(){try{var h=location.hash;if(h==='#internal')localStorage.setItem('tekton_internal','1');if(h==='#external')localStorage.removeItem('tekton_internal');if(localStorage.getItem('tekton_internal'))return;}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${site.gaId}';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','${site.gaId}');})();`}
         </Script>
       </body>
     </html>

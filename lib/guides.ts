@@ -19,7 +19,8 @@ export type Guide = {
   answer: string; // the direct answer, first thing on the page
   sections: GuideSection[];
   faqs: Faq[];
-  products: string[]; // related product slugs
+  products: string[]; // related product slugs; the first is the one the top call-out links to
+  ask: "office" | "room" | "either"; // what the reader should send for a quote
   updated: string; // ISO date
 };
 
@@ -97,6 +98,7 @@ export const guides: Guide[] = [
       },
     ],
     products: ["modular-office-workstations", "office-chairs", "office-storage"],
+    ask: "office",
     updated: "2026-11-14",
   },
   {
@@ -177,6 +179,7 @@ export const guides: Guide[] = [
       },
     ],
     products: ["modular-wardrobes", "modular-kitchens", "office-storage"],
+    ask: "either",
     updated: "2026-11-14",
   },
   {
@@ -241,6 +244,7 @@ export const guides: Guide[] = [
       },
     ],
     products: ["modular-wardrobes", "beds-and-bedroom-furniture"],
+    ask: "room",
     updated: "2026-11-14",
   },
   {
@@ -306,6 +310,7 @@ export const guides: Guide[] = [
       },
     ],
     products: ["modular-kitchens", "modular-wardrobes"],
+    ask: "room",
     updated: "2026-11-14",
   },
   {
@@ -370,6 +375,7 @@ export const guides: Guide[] = [
       },
     ],
     products: ["modular-office-workstations", "modular-wardrobes", "modular-kitchens"],
+    ask: "either",
     updated: "2026-11-14",
   },
 ];
