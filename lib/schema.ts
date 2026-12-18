@@ -27,6 +27,7 @@ export const businessSchema = () => ({
   telephone: site.phone,
   email: site.email,
   foundingDate: "2017-05",
+  taxID: site.gstin,
   founder: { "@type": "Person", name: site.director },
   address: postal(site.factory),
   geo: { "@type": "GeoCoordinates", ...site.factory.geo },

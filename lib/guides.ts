@@ -378,6 +378,81 @@ export const guides: Guide[] = [
     ask: "either",
     updated: "2026-11-14",
   },
+  {
+    slug: "new-office-furniture-checklist",
+    name: "New office furniture checklist",
+    title: "Setting Up a New Office in Pune: The Furniture Checklist",
+    seoTitle: "New Office Furniture Checklist for Pune Offices",
+    metaDescription:
+      "Everything a new office needs, room by room, what to sort out before you order, and the order to do it in. A checklist for setting up an office in Pune.",
+    answer:
+      "Before you order furniture for a new office, fix the seat count, get the floor plan with columns, doors and power points marked, and ask the building about delivery hours and lift use. Then order the workstations and chairs first, because they cover most seats, and add cabins, meeting rooms, reception, storage and the pantry to the same order so the finishes match.",
+    sections: [
+      {
+        heading: "Sort these out before you ask for quotes",
+        list: [
+          "The seat count today, and the count you expect in a year. Desks are easier to add when the layout leaves room for them.",
+          "The floor plan with columns, doors, windows and every power and data point marked. Workstations are drawn around these.",
+          "How many cabins and meeting rooms you need, and who sits in them.",
+          "The building's rules: delivery hours, lift size and use, and whether work is allowed on weekends.",
+          "Your move-in date, so the maker can tell you whether it can be met.",
+        ],
+      },
+      {
+        heading: "What a new office needs, room by room",
+        table: [
+          { label: "Open floor", value: "Workstations with screens, pedestals and cable management, and a chair per seat" },
+          { label: "Cabins", value: "A table with a side return, a chair, two visitor chairs and a cupboard" },
+          { label: "Meeting room", value: "A table sized to the room and chairs for it, with a power box in the top" },
+          { label: "Reception", value: "A front desk, a waiting sofa and a centre table" },
+          { label: "Storage", value: "Full-height cupboards, filing cabinets and staff lockers" },
+          { label: "Pantry", value: "Cafeteria tables and chairs, or a counter with bar stools" },
+        ],
+      },
+      {
+        heading: "How many seats your floor holds",
+        body: [
+          "Count about 60 to 80 square feet per person once aisles, a meeting room, reception and pantry are included. A 1,000 square foot office usually seats 12 to 18 people. The workstation sizes guide has the desk sizes and the space to keep behind each chair.",
+        ],
+      },
+      {
+        heading: "Order in this sequence",
+        list: [
+          "Get the seat layout drawn on your floor plan and agree it.",
+          "Fix the board, laminate colour and screen type, so every room matches.",
+          "Confirm the electrician's points against the layout before the desks are made.",
+          "Order workstations, chairs, cabins, meeting room, reception, storage and pantry together.",
+          "Plan delivery and installation around the building's hours.",
+        ],
+      },
+      {
+        heading: "Mistakes that cost money later",
+        list: [
+          "Ordering desks before the power points are fixed, then drilling new cut-outs on site.",
+          "Buying for today's headcount with no space to add seats.",
+          "Mixing vendors for desks and cabins, so the laminates don't match.",
+          "Comparing quotes that don't name the board and hardware.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What furniture does a new office need?",
+        a: "Workstations and chairs for the open floor, a table, chairs and storage for each cabin, a meeting table and chairs, a reception desk with waiting seating, storage cupboards and lockers, and pantry tables and chairs.",
+      },
+      {
+        q: "What should I send a furniture maker for an office quote?",
+        a: "The seat count, the floor plan with columns, doors and power points marked, the number of cabins and meeting rooms, the office location and your move-in date.",
+      },
+      {
+        q: "Should I buy all the office furniture from one vendor?",
+        a: "It usually helps. One maker for desks, cabins, storage and reception means matching laminates, one layout and one team answerable for the whole installation.",
+      },
+    ],
+    products: ["modular-office-workstations", "office-chairs", "office-tables", "office-storage"],
+    ask: "office",
+    updated: "2026-12-19",
+  },
 ];
 
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContactBand, FaqList, ProductPanel } from "@/components/blocks";
-import { ArrowIcon, DownloadIcon, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
+import { ArrowIcon, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import IsoDrawing from "@/components/iso/IsoDrawing";
 import { areas } from "@/lib/areas";
 import { faqGroups } from "@/lib/faqs";
@@ -14,6 +14,14 @@ const homeFaqs = [
   faqGroups[1].items[0],
   faqGroups[1].items[2],
   faqGroups[2].items[0],
+];
+
+// The first-screen choices. Each opens WhatsApp with the need already written.
+const picks = [
+  { key: "workstations", label: "Office workstations", message: "Hi, I found Tekton on your website. I need office workstations in Pune. Seats:" },
+  { key: "chairs", label: "Office chairs", message: "Hi, I found Tekton on your website. I need office chairs. How many:" },
+  { key: "full-office", label: "A full office setup", message: "Hi, I found Tekton on your website. I am setting up an office in Pune. Office size and seats:" },
+  { key: "home", label: "Wardrobe or kitchen", message: "Hi, I found Tekton on your website. I need a wardrobe or kitchen made. Room size:" },
 ];
 
 const steps = [
@@ -48,18 +56,30 @@ export default function Home() {
           </div>
           <div className="sheet sheet--hero">
             <div className="panel panel--green hero__lead">
-              <h1 id="hero-h">Office and home furniture, made in our own factory in Pune.</h1>
+              <h1 id="hero-h">Furniture made to your size, and fitted by the team that made it.</h1>
               <p className="lead">
-                Tekton Interior Solutions has manufactured and installed modular workstations, chairs, tables and
-                storage since {site.foundedYear}, and makes wardrobes, kitchens and beds to measure.
+                Send your office plan or room size on WhatsApp. You get a layout and a written quote straight from
+                our factory in Kondhwa Budruk, with no dealer in between.
               </p>
-              <div className="hero__cta">
-                <Link className="btn btn--ink" href="/contact#quote" data-track="click_quote" data-track-at="hero">
-                  Get a quote <ArrowIcon />
+              <div className="hero__ask">
+                <p className="hero__ask-h">What do you need?</p>
+                <ul className="hero__picks">
+                  {picks.map((k) => (
+                    <li key={k.label}>
+                      <a
+                        href={whatsappLink(k.message)}
+                        data-track="click_whatsapp"
+                        data-track-at={`hero-${k.key}`}
+                        rel="noopener"
+                      >
+                        {k.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <Link className="hero__form" href="/contact#quote" data-track="click_quote" data-track-at="hero">
+                  Or fill in the quote form <ArrowIcon />
                 </Link>
-                <a className="btn btn--line" href={site.catalog} data-track="download_catalog" data-track-at="hero">
-                  <DownloadIcon /> Catalogue (PDF)
-                </a>
               </div>
             </div>
 
@@ -101,7 +121,8 @@ export default function Home() {
           </div>
         </div>
         <p className="hero__note">
-          A furniture board is 8 × 4 feet. Everything we make starts as one, cut into panels like these.
+          Since {site.foundedYear} · GST registered · 500+ clients, including Tata Motors, TCS and Larsen &amp; Toubro ·{" "}
+          {site.google.rating} on Google from {site.google.reviews} reviews
         </p>
       </section>
 

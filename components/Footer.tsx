@@ -13,6 +13,7 @@ export default function Footer() {
             Furniture manufacturer in Pune since {site.foundedYear}. Office and residential furniture, made in our
             own factory and installed by our team.
           </p>
+          <p>GSTIN {site.gstin}</p>
           <address>
             <strong>Factory</strong>
             <br />

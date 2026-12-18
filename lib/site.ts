@@ -7,7 +7,7 @@
 //   - head-office address below
 //   - that the phone number is also the WhatsApp number
 // OWNER TO SUPPLY (left out on purpose, never invent these):
-//   - price ranges, lead times, warranty terms, GST number
+//   - price ranges, lead times, warranty terms
 //   - Google Maps place link once the Business Profile exists (mapsUrl)
 
 export const site = {
@@ -20,6 +20,8 @@ export const site = {
   metaDescription:
     "Furniture manufacturer in Kondhwa Budruk, Pune since 2017. Modular office workstations, chairs, tables and storage, plus wardrobes, kitchens and beds for homes.",
   foundedYear: 2017,
+  // Supplied by the owner's family on 19 Dec 2026; checksum verified.
+  gstin: "27BZDPC8277Q1ZM",
   founded: "May 2017",
   director: "Irfan Ahmed",
   phone: "+91 7385036389",
@@ -50,6 +52,8 @@ export const site = {
   // Replace with the Google Business Profile link when it exists.
   mapsUrl: "",
   gaId: "G-QHBQGXNWR8",
+  // Google Business Profile rating as seen on Google on 17 Dec 2026. Update both numbers when they change.
+  google: { rating: "5.0", reviews: 26 },
 } as const;
 
 export const yearsInBusiness = () => new Date().getFullYear() - site.foundedYear;

@@ -53,6 +53,47 @@ export default function OfficeFurniturePage() {
             </table>
           </section>
 
+          <section aria-labelledby="choose-h">
+            <h2 id="choose-h">How to choose an office furniture manufacturer in Pune</h2>
+            <ul className="ticks">
+              {office.choose.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="seats-h">
+            <h2 id="seats-h">How many seats fit your office</h2>
+            <table className="specs">
+              <tbody>
+                {office.seats.map((r) => (
+                  <tr key={r.label}>
+                    <th scope="row">{r.label}</th>
+                    <td>{r.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="fine">
+              These are planning figures. The real count comes from a layout drawn on your floor plan. More in the{" "}
+              <Link href="/guides/office-workstation-sizes">workstation sizes guide</Link>.
+            </p>
+          </section>
+
+          <section aria-labelledby="cost-h">
+            <h2 id="cost-h">What changes the cost of office furniture</h2>
+            <ul className="ticks">
+              {office.cost.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+            <p>
+              Send the floor plan and seat count, and the quote names each of these, so you can compare it line by
+              line with any other quote. See <Link href="/guides/how-to-compare-furniture-quotes">how to compare
+              furniture quotes</Link>.
+            </p>
+          </section>
+
           {office.reasons.map((r) => (
             <section key={r.heading}>
               <h2>{r.heading}</h2>

@@ -18,6 +18,7 @@ export function GET() {
 ## Facts
 - Type: furniture manufacturer (office and residential), with delivery and installation
 - Founded: ${site.founded}
+- GSTIN: ${site.gstin}
 - Director: ${site.director}
 - Factory: ${formatAddress(site.factory)}, Maharashtra, India
 - Head office: ${formatAddress(site.headOffice)}, Maharashtra, India

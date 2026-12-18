@@ -40,6 +40,31 @@ export const office = {
       items: "Cafeteria tables and chairs, benches, bar stools and pantry counters.",
     },
   ],
+  // What a buyer comparing makers should check. Each point is general practice,
+  // and the Tekton side of it is already stated elsewhere on the site.
+  choose: [
+    "Visit the factory. A maker can show you the machines, the boards and orders being cut. A dealer can only show a showroom.",
+    "Ask for the board, laminate and edge band by name in the quote. A quote that says only \"modular workstation\" can't be compared.",
+    "Check that the same company installs. If the installer is a subcontractor, nobody owns the fit and finish.",
+    "Ask for a layout drawn on your floor plan before you pay an advance. It shows the real seat count and where the wiring goes.",
+    "Look at offices they have already done, and read their Google reviews.",
+  ],
+  seats: [
+    { label: "Desk per seat", value: "1200 × 600 mm is the most common size, 1050 mm in tight layouts" },
+    { label: "Floor per person, dense open plan", value: "About 50 to 60 sq ft" },
+    { label: "Floor per person, comfortable", value: "About 70 to 80 sq ft" },
+    { label: "Office with many cabins", value: "100 sq ft per person or more" },
+    { label: "1,000 sq ft office", value: "Roughly 12 to 18 seats" },
+    { label: "Space behind a chair", value: "900 mm, or 1200 mm where people walk past" },
+  ],
+  cost: [
+    "Seat count and desk size per seat.",
+    "Board: prelaminated particle board, MDF, HDHMR or plywood.",
+    "Screens: fabric, laminate, glass or none, and their height.",
+    "Pedestals, raceways and cable management per seat.",
+    "The chair model for each seat.",
+    "Cabins, meeting rooms, reception, storage and cafeteria in the same order.",
+  ],
   reasons: [
     {
       heading: "Made in our own factory",
@@ -59,6 +84,14 @@ export const office = {
     },
   ],
   faqs: [
+    {
+      q: "How do I choose an office furniture manufacturer in Pune?",
+      a: "Visit the factory, ask for the board, laminate and edge band by name in the quote, check that the same company installs, and ask for a layout drawn on your floor plan before paying an advance. Tekton's factory in Kondhwa Budruk can be visited by appointment, Monday to Saturday.",
+    },
+    {
+      q: "How many workstations fit in a 1,000 sq ft office?",
+      a: "Roughly 12 to 18, because each person needs about 60 to 80 sq ft once aisles, a meeting room, reception and pantry are counted. Send the floor plan to get the real number drawn on your layout.",
+    },
     {
       q: "Who manufactures office furniture in Pune?",
       a: `${site.name} manufactures office furniture in Pune at its own factory in Kondhwa Budruk. It makes modular workstations, office chairs, executive, conference and reception tables, storage units, cafeteria furniture and office sofas, and installs them on site.`,

@@ -11,9 +11,21 @@ import { whatsappLink } from "@/lib/site";
 
 // What the reader sends to get a quote, by the kind of guide.
 const asks = {
-  office: { send: "your office size and seat count", mine: "My office size and seat count:" },
-  room: { send: "your room size", mine: "My room size:" },
-  either: { send: "your room size or office size", mine: "My room or office size:" },
+  office: {
+    h: "Want the seats drawn on your floor?",
+    body: "Send your floor plan or office size and seat count on WhatsApp. Tekton draws the seat layout and quotes it from its factory in Kondhwa Budruk.",
+    mine: "My office size and seat count:",
+  },
+  room: {
+    h: "Getting this made in Pune?",
+    body: "Send your room size on WhatsApp. Tekton makes it at its own factory in Kondhwa Budruk and sends you a quote.",
+    mine: "My room size:",
+  },
+  either: {
+    h: "Getting this made in Pune?",
+    body: "Send your room size or office size on WhatsApp. Tekton makes it at its own factory in Kondhwa Budruk and sends you a quote.",
+    mine: "My room or office size:",
+  },
 } as const;
 
 type Props = { params: Promise<{ slug: string }> };
@@ -49,15 +61,13 @@ export default async function GuidePage({ params }: Props) {
         <p className="lead">{g.answer}</p>
         <aside className="askbox" aria-labelledby="ask-h">
           <div>
-            <h2 id="ask-h">Getting this made in Pune?</h2>
-            <p>
-              Send {ask.send} on WhatsApp. Tekton makes it at its own factory in Kondhwa Budruk and sends you a quote.
-            </p>
+            <h2 id="ask-h">{ask.h}</h2>
+            <p>{ask.body}</p>
           </div>
           <div className="askbox__actions">
             <a
               className="btn btn--green"
-              href={whatsappLink(`Hi, I read your guide "${g.name}" and would like a quote. ${ask.mine} `)}
+              href={whatsappLink(`Hi, I read your guide "${g.name}" and would like a ${g.ask === "office" ? "seat layout and quote" : "quote"}. ${ask.mine} `)}
               data-track="click_whatsapp"
               data-track-at="guide-top"
               rel="noopener"
