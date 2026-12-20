@@ -49,14 +49,15 @@ export const office = {
     "Ask for a layout drawn on your floor plan before you pay an advance. It shows the real seat count and where the wiring goes.",
     "Look at offices they have already done, and read their Google reviews.",
   ],
+  // How many seats fit, as the four planning figures a buyer asks about first.
   seats: [
-    { label: "Desk per seat", value: "1200 × 600 mm is the most common size, 1050 mm in tight layouts" },
-    { label: "Floor per person, dense open plan", value: "About 50 to 60 sq ft" },
-    { label: "Floor per person, comfortable", value: "About 70 to 80 sq ft" },
-    { label: "Office with many cabins", value: "100 sq ft per person or more" },
-    { label: "1,000 sq ft office", value: "Roughly 12 to 18 seats" },
-    { label: "Space behind a chair", value: "900 mm, or 1200 mm where people walk past" },
+    { value: "12–18", label: "seats in a 1,000 sq ft office" },
+    { value: "50–60", label: "sq ft a person, dense open plan" },
+    { value: "70–80", label: "sq ft a person, comfortable" },
+    { value: "100+", label: "sq ft a person with many cabins" },
   ],
+  seatsNote:
+    "Desk 1200 × 600 mm, or 1050 mm in tight layouts. Leave 900 mm behind a chair, 1200 mm where people walk past.",
   cost: [
     "Seat count and desk size per seat.",
     "Board: prelaminated particle board, MDF, HDHMR or plywood.",

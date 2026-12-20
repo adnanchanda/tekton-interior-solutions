@@ -66,7 +66,7 @@ export default async function GuidePage({ params }: Props) {
           </div>
           <div className="askbox__actions">
             <a
-              className="btn btn--green"
+              className="btn btn--ink"
               href={whatsappLink(`Hi, I read your guide "${g.name}" and would like a ${g.ask === "office" ? "seat layout and quote" : "quote"}. ${ask.mine} `)}
               data-track="click_whatsapp"
               data-track-at="guide-top"

@@ -72,7 +72,8 @@ export default function Home() {
                         data-track-at={`hero-${k.key}`}
                         rel="noopener"
                       >
-                        {k.label}
+                        <span>{k.label}</span>
+                        <ArrowIcon />
                       </a>
                     </li>
                   ))}
@@ -118,12 +119,27 @@ export default function Home() {
               </span>
               <ArrowIcon />
             </Link>
+            <div className="panel panel--white hero__spec hero__spec--1">
+              <span className="hero__spec-k">Making since</span>
+              <strong>{site.foundedYear}</strong>
+            </div>
+            <div className="panel panel--white hero__spec hero__spec--2">
+              <span className="hero__spec-k">Clients</span>
+              <strong>500+</strong>
+              <span>incl. Tata Motors, TCS, L&amp;T</span>
+            </div>
+            <div className="panel panel--white hero__spec hero__spec--3">
+              <span className="hero__spec-k">On Google</span>
+              <strong>
+                {site.google.rating} · {site.google.reviews} reviews
+              </strong>
+            </div>
+            <div className="panel panel--white hero__spec hero__spec--4">
+              <span className="hero__spec-k">GST registered</span>
+              <strong>{site.gstin}</strong>
+            </div>
           </div>
         </div>
-        <p className="hero__note">
-          Since {site.foundedYear} · GST registered · 500+ clients, including Tata Motors, TCS and Larsen &amp; Toubro ·{" "}
-          {site.google.rating} on Google from {site.google.reviews} reviews
-        </p>
       </section>
 
       <section className="wrap section" aria-labelledby="make-h">

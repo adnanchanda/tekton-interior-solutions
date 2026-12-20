@@ -7,7 +7,7 @@ import { areas } from "@/lib/areas";
 import { office } from "@/lib/office";
 import { officeProducts } from "@/lib/products";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
-import { clients, formatAddress, site } from "@/lib/site";
+import { clients, formatAddress, site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: office.title,
@@ -37,6 +37,66 @@ export default function OfficeFurniturePage() {
         </div>
       </section>
 
+      <section className="wrap section section--tight" aria-labelledby="seats-h">
+        <h2 id="seats-h">How many seats fit your office</h2>
+        <div className="sheet sheet--stats" data-reveal>
+          {office.seats.map((r, i) => (
+            <div key={r.label} className={`panel ${i === 0 ? "panel--ink" : "panel--white"} stat`}>
+              <strong>{r.value}</strong>
+              <span>{r.label}</span>
+            </div>
+          ))}
+        </div>
+        <p className="fine">
+          {office.seatsNote} These are planning figures. The real count comes from a layout drawn on your floor plan.
+          More in the <Link href="/guides/office-workstation-sizes">workstation sizes guide</Link>.
+        </p>
+      </section>
+
+      <section className="wrap section section--tight" aria-labelledby="choose-h">
+        <h2 id="choose-h">How to choose an office furniture manufacturer in Pune</h2>
+        <ol className="sheet sheet--steps" data-reveal>
+          {office.choose.map((c, i) => (
+            <li key={c} className="panel panel--white step-panel">
+              <span className="step-panel__n">{String(i + 1).padStart(2, "0")}</span>
+              <p>{c}</p>
+            </li>
+          ))}
+          <li className="panel panel--green step-panel step-panel--cta">
+            <strong>Send the floor plan</strong>
+            <a
+              href={whatsappLink("Hi, I found Tekton on your website. I am setting up an office in Pune. Here is the floor plan and seat count:")}
+              data-track="click_whatsapp"
+              data-track-at="office-choose"
+              rel="noopener"
+            >
+              WhatsApp it <ArrowIcon />
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <section className="wrap section section--tight" aria-labelledby="cost-h">
+        <h2 id="cost-h">What changes the cost of office furniture</h2>
+        <div className="sheet sheet--halves" data-reveal>
+          <ul className="panel panel--white ticks">
+            {office.cost.slice(0, 3).map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+          <ul className="panel panel--white ticks">
+            {office.cost.slice(3).map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        </div>
+        <p className="fine">
+          Send the floor plan and seat count, and the quote names each of these, so you can compare it line by line
+          with any other quote. See <Link href="/guides/how-to-compare-furniture-quotes">how to compare furniture
+          quotes</Link>.
+        </p>
+      </section>
+
       <div className="wrap article article--single">
         <div className="article__main">
           <section aria-labelledby="rooms-h">
@@ -51,47 +111,6 @@ export default function OfficeFurniturePage() {
                 ))}
               </tbody>
             </table>
-          </section>
-
-          <section aria-labelledby="choose-h">
-            <h2 id="choose-h">How to choose an office furniture manufacturer in Pune</h2>
-            <ul className="ticks">
-              {office.choose.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-          </section>
-
-          <section aria-labelledby="seats-h">
-            <h2 id="seats-h">How many seats fit your office</h2>
-            <table className="specs">
-              <tbody>
-                {office.seats.map((r) => (
-                  <tr key={r.label}>
-                    <th scope="row">{r.label}</th>
-                    <td>{r.value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="fine">
-              These are planning figures. The real count comes from a layout drawn on your floor plan. More in the{" "}
-              <Link href="/guides/office-workstation-sizes">workstation sizes guide</Link>.
-            </p>
-          </section>
-
-          <section aria-labelledby="cost-h">
-            <h2 id="cost-h">What changes the cost of office furniture</h2>
-            <ul className="ticks">
-              {office.cost.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-            <p>
-              Send the floor plan and seat count, and the quote names each of these, so you can compare it line by
-              line with any other quote. See <Link href="/guides/how-to-compare-furniture-quotes">how to compare
-              furniture quotes</Link>.
-            </p>
           </section>
 
           {office.reasons.map((r) => (
