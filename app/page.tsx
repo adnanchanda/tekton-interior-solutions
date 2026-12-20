@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContactBand, FaqList, ProductPanel } from "@/components/blocks";
-import { ArrowIcon, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
+import { ArrowIcon } from "@/components/Icons";
 import IsoDrawing from "@/components/iso/IsoDrawing";
 import { areas } from "@/lib/areas";
 import { faqGroups } from "@/lib/faqs";
@@ -78,9 +78,17 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <Link className="hero__form" href="/contact#quote" data-track="click_quote" data-track-at="hero">
-                  Or fill in the quote form <ArrowIcon />
-                </Link>
+                <p className="hero__alt">
+                  Or call{" "}
+                  <a href={site.phoneHref} data-track="click_call" data-track-at="hero">
+                    {site.phone}
+                  </a>
+                  , or{" "}
+                  <Link href="/contact#quote" data-track="click_quote" data-track-at="hero">
+                    fill in the quote form
+                  </Link>
+                  .
+                </p>
               </div>
             </div>
 
@@ -89,36 +97,6 @@ export default function Home() {
               <span className="part">WS · 1200 × 600</span>
             </Link>
 
-            <a className="panel panel--ink panel--link hero__call" href={site.phoneHref} data-track="click_call" data-track-at="hero">
-              <PhoneIcon />
-              <span>
-                Call <strong>{site.phone}</strong>
-              </span>
-            </a>
-            <a
-              className="panel panel--wood panel--link hero__wa"
-              href={whatsappLink()}
-              data-track="click_whatsapp"
-              data-track-at="hero"
-              rel="noopener"
-            >
-              <WhatsAppIcon />
-              <span>
-                <strong>WhatsApp</strong> your plan
-              </span>
-            </a>
-            <Link className="panel panel--white panel--link hero__office" href="/products#office">
-              <span>
-                <strong>For offices</strong> workstations, chairs, tables, storage
-              </span>
-              <ArrowIcon />
-            </Link>
-            <Link className="panel panel--white panel--link hero__home" href="/products#home">
-              <span>
-                <strong>For homes</strong> wardrobes, kitchens, beds
-              </span>
-              <ArrowIcon />
-            </Link>
             <div className="panel panel--white hero__spec hero__spec--1">
               <span className="hero__spec-k">Making since</span>
               <strong>{site.foundedYear}</strong>

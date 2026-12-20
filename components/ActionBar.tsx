@@ -12,10 +12,10 @@ export default function ActionBar() {
       </a>
       <a href={whatsappLink()} data-track="click_whatsapp" data-track-at="actionbar" rel="noopener">
         <WhatsAppIcon />
-        WhatsApp
+        WhatsApp <span className="actionbar__more">your plan</span>
       </a>
       <Link href="/contact#quote" data-track="click_quote" data-track-at="actionbar">
-        Get a quote
+        Quote
       </Link>
     </div>
   );

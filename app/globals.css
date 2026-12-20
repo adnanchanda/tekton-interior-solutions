@@ -521,10 +521,9 @@ a.panel:focus-visible {
 
 .sheet--hero {
   grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: 1fr auto auto;
+  grid-template-rows: 1fr auto;
   grid-template-areas:
     "lead lead lead lead lead lead lead draw draw draw draw draw"
-    "call call call wa wa wa off off off hom hom hom"
     "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4";
   min-height: min(74vh, 700px);
   animation: cut 1100ms var(--ease) 150ms backwards;
@@ -607,11 +606,12 @@ h3 {
   transform: translateX(3px);
 }
 
-.hero__form {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 14px;
+.hero__alt {
+  margin: 14px 0 0;
+  font-size: 0.9375rem;
+}
+
+.hero__alt a {
   color: inherit;
   font-weight: 700;
 }
@@ -645,21 +645,9 @@ h3 {
   }
 }
 
-.hero__call {
-  grid-area: call;
-}
 
-.hero__wa {
-  grid-area: wa;
-}
 
-.hero__office {
-  grid-area: off;
-}
 
-.hero__home {
-  grid-area: hom;
-}
 
 .hero__spec {
   display: flex;
@@ -1480,6 +1468,10 @@ main:not(:has(.band)) + .site-footer {
   transition: transform 200ms var(--ease);
 }
 
+.actionbar__more {
+  margin-left: -6px;
+}
+
 .actionbar a[data-track="click_whatsapp"]:hover {
   transform: translateY(-3px);
 }
@@ -1509,11 +1501,9 @@ main:not(:has(.band)) + .site-footer {
     grid-template-rows: auto;
     grid-template-areas:
       "lead lead"
-      "draw draw"
-      "call wa"
-      "off hom"
       "s1 s2"
-      "s3 s4";
+      "s3 s4"
+      "draw draw";
     min-height: 0;
   }
 
@@ -1627,10 +1617,10 @@ main:not(:has(.band)) + .site-footer {
     right: 0;
     bottom: 0;
     display: grid;
-    grid-template-columns: 1fr 1.25fr 1.25fr;
-    gap: 2px;
-    background: var(--bed);
-    padding-top: 2px;
+    grid-template-columns: 1fr 1.7fr 1fr;
+    gap: 0;
+    background: var(--paper);
+    box-shadow: 0 -1px 0 var(--line);
   }
 
   .actionbar a,
@@ -1644,21 +1634,36 @@ main:not(:has(.band)) + .site-footer {
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    background: var(--ink);
-    color: var(--paper);
+    background: transparent;
+    color: var(--ink);
     font-weight: 650;
     font-size: 0.9375rem;
     text-decoration: none;
   }
 
   .actionbar a[data-track="click_whatsapp"] {
-    background: var(--wood);
-    color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
   }
 
-  .actionbar a[data-track="click_quote"] {
-    background: var(--green);
-    color: var(--ink);
+  .actionbar__more {
+    display: none;
+  }
+
+  /* The bar at the bottom already offers Call and WhatsApp on every page. */
+  .sheet--page {
+    grid-template-areas:
+      "lead lead"
+      "draw draw";
+  }
+
+  .sheet--page .panel--ink,
+  .sheet--page .panel--wood {
+    display: none;
+  }
+
+  .sheet--page .sheet__drawing .iso {
+    max-height: 170px;
   }
 }
 
