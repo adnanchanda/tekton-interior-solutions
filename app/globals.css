@@ -670,6 +670,7 @@ h3 {
 }
 
 .hero__spec strong {
+  overflow-wrap: anywhere;
   font-size: 1.375rem;
   font-stretch: var(--display);
   line-height: 1.1;
@@ -1590,6 +1591,19 @@ main:not(:has(.band)) + .site-footer {
 
   .ruler--top {
     margin-left: 0;
+  }
+
+  .sheet--steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__spec strong {
+    font-size: 1.125rem;
+  }
+
+  .hero__spec--4 strong {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
   }
 
   .steps,
